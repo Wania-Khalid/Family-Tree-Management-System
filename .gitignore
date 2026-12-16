@@ -1,0 +1,8 @@
+family_tree
+family_tree.exe
+*.o
+data/family_data.txt
+data/users.txt
+data/requests.txt
+data/activity_log.txt
+data/family_report.txt
