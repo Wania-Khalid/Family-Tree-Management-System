@@ -33,10 +33,7 @@ static void setupPaths() {
 }
 
 struct EndOfInput {};   // thrown when input runs out (e.g. piped test input)
-
-// ---------------------------------------------------------------------
 // input helpers
-// ---------------------------------------------------------------------
 static string trim(const string& s) {
     size_t a = s.find_first_not_of(" \t\r\n");
     if (a == string::npos) return "";
@@ -92,10 +89,7 @@ static string nowText() {
     strftime(buf, sizeof(buf), "%Y-%m-%d %H:%M", localtime(&t));
     return buf;
 }
-
-// ---------------------------------------------------------------------
 // pending membership requests (queue)
-// ---------------------------------------------------------------------
 struct Request {
     int id;
     string from, name, city, occ, note;
@@ -108,7 +102,6 @@ struct UndoEntry {
     string snapshot;     // serialized tree before the change
 };
 
-// =====================================================================
 class App {
     FamilyTree tree_;
     UserManager users_;
@@ -123,8 +116,6 @@ class App {
 public:
     App() : users_(USERS_FILE), me_(nullptr), nextRequestId_(1) {}
     void saveAll() { saveTree(); saveRequests(); users_.save(); }
-
-    // -------------------------------------------------- persistence
     void logAction(const string& what) {
         string entry = nowText() + " | " + (me_ ? me_->username : "system") + " | " + what;
         log_.pushBack(entry);
@@ -178,13 +169,11 @@ public:
         logAction(what);
         rebuildRotation();
     }
-
-    // -------------------------------------------------- startup
     void start() {
-        cout << "==============================================\n";
+        cout << "\n";
         cout << "        FAMILY TREE MANAGEMENT SYSTEM\n";
         cout << "     CS-222 Data Structures & Algorithms\n";
-        cout << "==============================================\n";
+        cout << "\n";
         if (!users_.load()) {
             users_.createDefaults();
             cout << "Created default accounts: admin/admin123, editor/editor123, guest/guest123\n";
@@ -217,7 +206,7 @@ public:
     }
 
     bool loginScreen() {
-        cout << "\n------------------ LOGIN -------------------\n";
+        cout << "\n LOGIN \n";
         for (int attempt = 1; attempt <= 3; attempt++) {
             string u = readLine("Username (or 'exit'): ");
             if (u == "exit") return false;
@@ -235,7 +224,7 @@ public:
         return false;
     }
 
-    // -------------------------------------------------- menu
+    //  menu
     struct MenuItem { int code; const char* label; Role lowest; };   // lowest role allowed
 
     void mainMenu() {
@@ -360,7 +349,7 @@ public:
         return result;
     }
 
-    // -------------------------------------------------- viewer features
+    // viewer features
     void profileBrowser() {
         Person* start = askPerson("Start at (ID or name): ");
         if (!start) return;
@@ -581,7 +570,7 @@ public:
         cout << "  Save / load                           File handling                 O(n)\n";
     }
 
-    // -------------------------------------------------- editor features
+    // editor features
     void addPerson() {
         cout << "Add a new person\n";
         string name = readRequired("  Full name: ");
@@ -703,7 +692,7 @@ public:
         saveRequests();
     }
 
-    // -------------------------------------------------- admin features
+    // admin features
     void manageUsers() {
         while (true) {
             cout << "\nUser accounts:\n";
