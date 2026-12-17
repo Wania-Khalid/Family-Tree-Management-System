@@ -1,10 +1,3 @@
-// =====================================================================
-//  Family Tree Management System  -  CS-222 Data Structures & Algorithms
-//  main.cpp: login, role-based menus and the features of the system.
-//
-//  Build :  g++ -std=c++17 -O2 -o family_tree src/*.cpp
-//  Run   :  ./family_tree            (run from the project folder)
-// =====================================================================
 #define _CRT_SECURE_NO_WARNINGS     // lets Visual Studio accept localtime()
 #include <iostream>
 #include <fstream>
@@ -783,3 +776,4 @@ int main() {
     }
     return 0;
 }
+
