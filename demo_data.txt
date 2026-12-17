@@ -1,0 +1,54 @@
+# =====================================================================
+#  DEMO DATA - Family Tree Management System
+#  30 people, 5 generations, 3 families (two linked by marriage, one separate)
+#
+#  Format (one person per line, fields separated by '|'):
+#  id|name|gender|birthYear|deathYear|city|occupation|fatherId|motherId|spouseId
+#  deathYear 0 = living;  fatherId / motherId / spouseId 0 = none
+#  Lines starting with '#' are comments.
+#
+#  Login accounts (created automatically on first run):
+#     admin  / admin123   -> Admin
+#     editor / editor123  -> Editor
+#     guest  / guest123   -> Viewer
+# =====================================================================
+
+# ---------- KHAN FAMILY ----------
+# Generation 1
+1|Abdul Rahim Khan|M|1930|2005|Peshawar|Farmer|0|0|2
+2|Zubaida Begum|F|1935|2012|Peshawar|Homemaker|0|0|1
+# Generation 2
+3|Tariq Khan|M|1955|0|Peshawar|Retired Army Officer|1|2|4
+4|Nasreen Tariq|F|1960|0|Peshawar|School Teacher|0|0|3
+5|Saleem Khan|M|1958|0|Islamabad|Civil Engineer|1|2|6
+6|Farhat Saleem|F|1962|0|Islamabad|Doctor|0|0|5
+7|Rukhsana Khan|F|1964|0|Lahore|Banker|1|2|0
+# Generation 3
+8|Imran Tariq|M|1982|0|Peshawar|Software Engineer|3|4|9
+9|Sana Imran|F|1985|0|Peshawar|Architect|16|17|8
+10|Ayesha Tariq|F|1986|0|Karachi|Journalist|3|4|0
+11|Bilal Saleem|M|1984|0|Islamabad|Businessman|5|6|12
+12|Hina Bilal|F|1988|0|Islamabad|Pharmacist|0|0|11
+13|Kamran Saleem|M|1990|0|Islamabad|Pilot|5|6|0
+# Generation 4
+14|Zain Imran|M|2008|0|Peshawar|Student|8|9|0
+15|Maryam Imran|F|2011|0|Peshawar|Student|8|9|0
+18|Hamza Bilal|M|2012|0|Islamabad|Student|11|12|0
+19|Fatima Bilal|F|2015|0|Islamabad|Student|11|12|0
+
+# ---------- AHMED FAMILY (linked to the Khans by marriage: Sana married Imran) ----------
+20|Ghulam Ahmed|M|1925|1998|Mardan|Shopkeeper|0|0|21
+21|Hajra Bibi|F|1928|2001|Mardan|Homemaker|0|0|20
+16|Javed Ahmed|M|1952|2020|Mardan|Lawyer|20|21|17
+17|Shahnaz Javed|F|1957|0|Mardan|Homemaker|0|0|16
+22|Naveed Ahmed|M|1980|0|Mardan|Doctor|16|17|23
+23|Amna Naveed|F|1983|0|Mardan|Lecturer|0|0|22
+24|Usman Naveed|M|2010|0|Mardan|Student|22|23|0
+25|Khadija Ahmed|F|1956|0|Swat|Nurse|20|21|0
+
+# ---------- QURESHI FAMILY (not connected to the others) ----------
+26|Rashid Qureshi|M|1950|0|Multan|Professor|0|0|27
+27|Bushra Rashid|F|1954|0|Multan|Homemaker|0|0|26
+28|Faisal Qureshi|M|1978|0|Multan|Accountant|26|27|29
+29|Mehwish Faisal|F|1981|0|Multan|Teacher|0|0|28
+30|Daniyal Faisal|M|2005|0|Multan|University Student|28|29|0
