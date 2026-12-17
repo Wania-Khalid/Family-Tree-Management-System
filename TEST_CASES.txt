@@ -1,0 +1,150 @@
+=====================================================================
+ FAMILY TREE MANAGEMENT SYSTEM - TEST CASES (using demo_data.txt)
+=====================================================================
+Before testing: delete the files inside the data/ folder (if any),
+run the program, and answer "y" to load the demo family.
+Menu numbers below are for the ADMIN menu. Editors and Viewers see a
+shorter menu, so their numbers differ: choose the option by its name.
+
+Accounts:  admin / admin123 (Admin)   editor / editor123 (Editor)
+           guest / guest123 (Viewer)
+
+---------------------------------------------------------------------
+TEST 1 - View the whole family tree (option 1)
+---------------------------------------------------------------------
+Expected: 3 family lines.
+  Line 1: Abdul Rahim Khan & Zubaida Begum -> Tariq, Saleem, Rukhsana ...
+  Line 2: Ghulam Ahmed & Hajra Bibi -> Javed, Khadija ...
+  Line 3: Rashid Qureshi & Bushra Rashid -> Faisal -> Daniyal
+Sana Imran (#9) appears under the Ahmed line (her parents) and as
+Imran's wife under the Khan line.
+
+---------------------------------------------------------------------
+TEST 2 - Statistics (option 15)
+---------------------------------------------------------------------
+Expected:
+  Total members 30, Living / deceased 25 / 5, Male / female 15 / 15,
+  Married couples 10, Family lines 3, Deepest line 4 generations,
+  Oldest living Rashid Qureshi (#26), Youngest Fatima Bilal (#19),
+  Most common city Peshawar (8 members)
+
+---------------------------------------------------------------------
+TEST 3 - Relationship finder (option 13)
+---------------------------------------------------------------------
+Enter the two IDs shown; expected answer on the right.
+  14 and 24   ->  Usman Naveed is Zain Imran's first cousin
+  14 and 19   ->  Fatima Bilal is Zain Imran's second cousin
+  14 and 10   ->  Ayesha Tariq is Zain Imran's aunt
+  14 and 1    ->  Abdul Rahim Khan is Zain Imran's great-grandfather
+  11 and 14   ->  Zain Imran is Bilal Saleem's first cousin once removed
+  8  and 10   ->  Ayesha Tariq is Imran Tariq's sister
+  3  and 9    ->  Sana Imran is Tariq Khan's daughter-in-law
+                  (and Tariq Khan is Sana Imran's father-in-law)
+  24 and 8    ->  Imran Tariq is Usman Naveed's aunt's husband
+  14 and 30   ->  not related (different family groups)
+It also prints the shortest chain of relations (graph BFS), e.g.
+14 -> 24: Zain -> mother Sana -> father Javed -> son Naveed -> son Usman,
+degrees of separation 4.
+
+---------------------------------------------------------------------
+TEST 4 - Ancestors (option 9), ID 14
+---------------------------------------------------------------------
+Expected: father Imran, grandfather Tariq, great-grandparents Abdul
+Rahim and Zubaida, grandmother Nasreen, mother Sana, grandfather Javed,
+great-grandparents Ghulam and Hajra, grandmother Shahnaz.
+
+---------------------------------------------------------------------
+TEST 5 - Descendants (option 10), ID 3
+---------------------------------------------------------------------
+Expected: "4 descendants across 2 generation(s) below Tariq Khan":
+Imran, Ayesha, Zain, Maryam.
+
+---------------------------------------------------------------------
+TEST 6 - Generation view (option 11), ID 1
+---------------------------------------------------------------------
+Expected 4 generations; generation 4 = Zain, Maryam, Hamza, Fatima.
+
+---------------------------------------------------------------------
+TEST 7 - Siblings and cousins (option 12), ID 13
+---------------------------------------------------------------------
+Expected: sibling Bilal Saleem; first cousins Imran Tariq, Ayesha Tariq.
+
+---------------------------------------------------------------------
+TEST 8 - Searching
+---------------------------------------------------------------------
+Option 5, type "imran"  -> 4 partial matches (#8, #9, #14, #15)
+Option 5, type "Tariq Khan" -> exact hash-table match #3
+Option 6, ID 22  -> found: Naveed Ahmed (binary search)
+Option 6, ID 99  -> "Not found"
+
+---------------------------------------------------------------------
+TEST 9 - Sorting (option 8)
+---------------------------------------------------------------------
+1 (bubble, name)       -> first: Abdul Rahim Khan, last: Zubaida Begum
+2 (insertion, birth)   -> first: Ghulam Ahmed (1925), last: Fatima Bilal (2015)
+3 (merge, age)         -> first: Zubaida Begum (77), last: Fatima Bilal (11)
+
+---------------------------------------------------------------------
+TEST 10 - Filters (option 7)
+---------------------------------------------------------------------
+City "Mardan"             -> 7 members
+Birth years 2005 to 2015  -> 6 members
+
+---------------------------------------------------------------------
+TEST 11 - Validation of links (options 22 and 23)
+---------------------------------------------------------------------
+Link parent: child 3, parent 14  -> "Parent must be born at least 12
+                                     years before the child."
+Link parent: child 14, parent 14 -> "A person cannot be their own parent."
+Spouses 13 and 7  -> "close blood relatives" (nephew and aunt)
+Spouses 13 and 30 -> "Spouses must be one male and one female"
+Spouses 8 and 12  -> "already married"
+
+---------------------------------------------------------------------
+TEST 12 - Add, edit, delete and undo (Editor or Admin)
+---------------------------------------------------------------------
+Option 20: add "Sara Kamran", F, 2025, 0, Islamabad, Child,
+           father 13, mother 0      -> added as #31
+Option 2 with ID 13 shows Sara under Kamran.
+Option 24: delete ID 10 (Ayesha), confirm y -> deleted
+Option 25 (undo)  -> "Undone: delete Ayesha Tariq (#10)" - she is back
+Option 25 again   -> undoes adding Sara
+
+---------------------------------------------------------------------
+TEST 13 - Member request queue
+---------------------------------------------------------------------
+1. Log in as guest. Choose "Request to add a new member":
+   Ali Kamran, M, 2024, Islamabad, Child, father 13, mother 0.
+2. Log out (0) and log in as editor.
+3. Choose "Process pending member requests" -> request #1 from guest is
+   shown first; choose 1 (Approve) -> Ali Kamran is added under Kamran.
+
+---------------------------------------------------------------------
+TEST 14 - Profile browser (option 4), start at 14
+---------------------------------------------------------------------
+Type: f (Imran), f (Tariq), c 2 (Ayesha), b (back to Tariq),
+      b (back to Imran), n (forward to Tariq), q.
+
+---------------------------------------------------------------------
+TEST 15 - Host rotation (option 16)
+---------------------------------------------------------------------
+Expected 8 living couples, first host Tariq Khan & Nasreen Tariq.
+Answer y -> next host Saleem Khan & Farhat Saleem. After the last couple
+(Faisal & Mehwish) it wraps round to the first one again.
+
+---------------------------------------------------------------------
+TEST 16 - Admin features
+---------------------------------------------------------------------
+Option 28: add user "sara" / "sara1234" role 1 -> appears as Editor.
+           change role of "admin" to 2 -> "At least one admin must remain."
+Option 29: newest first, 5 -> the last 5 actions with time and user.
+Option 30: press Enter (demo_data.txt), y -> "Imported 30 members."
+Option 30 with a file that does not exist -> error, old tree kept.
+Option 27: report written to data/family_report.txt
+
+---------------------------------------------------------------------
+TEST 17 - Login and permissions
+---------------------------------------------------------------------
+Wrong password 3 times -> program exits.
+guest sees only options 1-19 (view/search); typing 20 -> "Please enter
+a number from -1 to 19."
